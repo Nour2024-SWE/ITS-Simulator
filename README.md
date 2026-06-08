@@ -1,342 +1,252 @@
-# 🚗 ITS Communication Simulator
+# 🚗 Intelligent Transportation System (ITS) Communication Simulation
 
-[![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)](https://www.python.org/)
-[![OSMnx](https://img.shields.io/badge/OSMnx-1.3+-green.svg)](https://osmnx.readthedocs.io/)
-[![NumPy](https://img.shields.io/badge/NumPy-1.19+-orange.svg)](https://numpy.org/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+### 🌐 4G vs 5G vs V2X Performance Analysis in Smart Mobility
 
-A comprehensive simulation framework for evaluating vehicle-to-everything (V2X) communication technologies in intelligent transportation systems using real-world map data from OpenStreetMap.
-
----
-
-## 📖 Overview
-
-This project simulates different communication technologies (4G, 5G, V2X) in an Intelligent Transportation System environment. It uses real-world map data to create realistic vehicle movement patterns and evaluates key performance metrics under various network conditions including different load levels and interference scenarios.
-
-The application serves as a research tool for:
-
-* Evaluating communication technologies for autonomous vehicles
-* Testing network resilience under different conditions
-* Analyzing traffic management system performance
-* Planning infrastructure for smart cities
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![Simulation](https://img.shields.io/badge/Type-Network%20Simulation-green)
+![OSMnx](https://img.shields.io/badge/Map%20Data-OSMnx-orange)
+![Status](https://img.shields.io/badge/Status-Research%20Project-brightgreen)
 
 ---
 
-## ✨ Features
+## 📌 Overview
 
-### 📡 Communication Technologies
+This project simulates a **real-world Intelligent Transportation System (ITS)** using:
 
-* **4G (LTE)** - Current generation cellular
-* **5G (NR)** - Next-generation low latency
-* **V2X** - Vehicle-to-Everything dedicated communication
+* 🚘 Multiple autonomous vehicles
+* 📡 Communication systems (4G, 5G, V2X)
+* 🌍 Real-world map data (OpenStreetMap via OSMnx)
+* ⚡ Network conditions (load + interference)
 
-### 🌐 Network Conditions
+The goal is to analyze how communication technologies impact:
 
-* **Network Load**: Low, Medium, High
-* **Interference**: None, Low, High
-* **Dynamic adjustments** to latency, packet loss, and throughput
-
-### 🚗 Vehicle Simulation
-
-* Real-world map integration using OSMnx
-* Route planning on actual street networks
-* Position tracking and movement
-* Velocity modeling
-
-### 📊 Performance Metrics
-
-* **Latency** (milliseconds)
-* **Packet Loss** (percentage)
-* **Navigation Accuracy** (meters)
-* **Throughput** (Mbps)
-
-### 📈 Data Visualization
-
-* Automatic plot generation
-* Comparative bar charts
-* Multi-metric analysis
+* Latency ⏱️
+* Packet Loss 📉
+* Navigation Accuracy 🧭
+* Throughput 🚀
 
 ---
 
-## 🏗️ System Architecture
+## 🧠 System Architecture
 
-```text
-OpenStreetMap
-      │
-      ▼
-  OSMnx Loader
-      │
-      ▼
-┌─────────────────────────────────┐
-│     ITS Communication Simulator  │
-│                                   │
-│  ┌──────────┐    ┌────────────┐ │
-│  │ Vehicles │────│  Network   │ │
-│  │ (50+     │    │  Models    │ │
-│  │  units)  │    │  4G/5G/V2X │ │
-│  └──────────┘    └────────────┘ │
-│       │                 │         │
-│       ▼                 ▼         │
-│  ┌──────────────────────────┐   │
-│  │   Metrics Collection     │   │
-│  └──────────────────────────┘   │
-└─────────────────────────────────┘
-      │
-      ▼
- Visualization & Analysis
- (Matplotlib Charts)
+```mermaid
+flowchart TD
+A[OSMnx Real World Map] --> B[Vehicle Generator]
+B --> C[Communication System Module]
+C --> D[Network Conditions Simulator]
+D --> E[Vehicle Mobility Simulation]
+E --> F[Data Transmission Events]
+F --> G[Performance Metrics Collection]
+G --> H[Statistical Analysis + Visualization]
 ```
+
 ---
-### 📂 Project Structure
-```text
-its-communication-simulator/
-│
-├── sim.py                 # Main simulation script
-├── requirements.txt       # Python dependencies
-├── README.md             # Documentation
-└── LICENSE               # MIT License
+
+## 🚦 Simulation Workflow
+
+```mermaid
+flowchart LR
+A[Select Scenario] --> B[Initialize Vehicles]
+B --> C[Assign Communication Type]
+C --> D[Run Mobility Simulation]
+D --> E[Send Navigation Data]
+E --> F[Measure Latency & Packet Loss]
+F --> G[Store Metrics]
+G --> H[Compare Results]
 ```
 
-### 🧠 Data Model
-Communication System
-```text
-python
-class CommunicationSystem:
-    system_type: str      # "4G", "5G", or "V2X"
-    network_load: str     # "Low", "Medium", "High"
-    interference: str     # "None", "Low", "High"
-    latency: float        # milliseconds
-    packet_loss: float    # percentage
-    throughput: float     # Mbps
+---
+
+## ⚙️ Tech Stack
+
+| Component      | Purpose                 |
+| -------------- | ----------------------- |
+| Python 🐍      | Core simulation engine  |
+| OSMnx 🌍       | Real-world road network |
+| NumPy 🔢       | Numerical computations  |
+| Pandas 📊      | Data analysis           |
+| Matplotlib 📈  | Visualization           |
+| Time Module ⏱️ | Simulation timing       |
+
+---
+
+## 📡 Communication Models
+
+The system simulates three communication technologies:
+
+### 📶 4G
+
+* Higher latency
+* Moderate throughput
+* Higher packet loss under load
+
+### ⚡ 5G
+
+* Ultra-low latency
+* Very high throughput
+* Stable performance
+
+### 🚗 V2X (Vehicle-to-Everything)
+
+* Balanced performance
+* Optimized for smart mobility
+* Adaptive communication behavior
+
+---
+
+## 🌐 Network Scenarios
+
+| Factor       | Levels              |
+| ------------ | ------------------- |
+| Network Load | Low / Medium / High |
+| Interference | None / Low / High   |
+
+These conditions dynamically affect:
+
+* Latency
+* Packet loss
+* Throughput
+
+---
+
+## 🚘 Vehicle Simulation Model
+
+Each vehicle:
+
+* Is placed on a real road network (OSMnx graph)
+* Follows a randomly generated route
+* Continuously sends navigation data
+* Communicates via a selected system (4G/5G/V2X)
+
+---
+
+## 📊 Metrics Collected
+
+The system evaluates:
+
+* ⏱️ **Latency (ms)**
+* 📉 **Packet Loss (%)**
+* 🧭 **Navigation Accuracy**
+* 🚀 **Throughput (Mbps)**
+
+---
+
+## 📈 Performance Analysis
+
+After simulation, results are visualized:
+
+```python
+plt.bar(df["latency"])
+plt.bar(df["packet_loss"])
+plt.bar(df["navigation_accuracy"])
+plt.bar(df["throughput"])
 ```
-Vehicle
-```text
-python
-class Vehicle:
-    vehicle_id: int
-    communication_system: CommunicationSystem
-    position: np.array     # [x, y] coordinates
-    velocity: float        # meters/second
-    route: list           # Path nodes on map
-```
-Metrics Collected
-```text
-python
-metrics = {
-    "communication_type": [],  # 4G, 5G, V2X
-    "network_load": [],        # Low, Medium, High
-    "interference": [],        # None, Low, High
-    "latency": [],             # ms
-    "packet_loss": [],         # %
-    "navigation_accuracy": [], # meters
-    "throughput": []           # Mbps
-}
+
+---
+
+## 🔄 Full Simulation Pipeline
+
+```mermaid
+sequenceDiagram
+User->>System: Define Scenario (4G/5G/V2X)
+System->>Map Engine: Load OSM Graph
+System->>Vehicles: Initialize Fleet
+Vehicles->>Network: Send Navigation Data
+Network->>System: Apply Latency & Loss
+System->>Analytics: Collect Metrics
+Analytics->>User: Display Results
 ```
 
-### 🔌 Simulation Parameters
-Configuration Constants
-```text
-python
-NUM_VEHICLES = 50              # Number of vehicles in simulation
-SIMULATION_TIME = 120          # Simulation duration (seconds)
-COMMUNICATION_TYPES = ["4G", "5G", "V2X"]
-NETWORK_LOAD_LEVELS = ["Low", "Medium", "High"]
-INTERFERENCE_LEVELS = ["None", "Low", "High"]
+---
+
+## 📦 Installation
+
+```bash
+pip install numpy pandas matplotlib osmnx
 ```
-Performance Characteristics
-```text
-Technology	Base Latency	Base Packet Loss	Base Throughput
-4G	30-100 ms	0.1-1.0%	10-50 Mbps
-5G	1-10 ms	0.01-0.1%	100-1000 Mbps
-V2X	5-20 ms	0.05-0.5%	50-200 Mbps
+
+⚠️ Note: OSMnx requires additional dependencies like NetworkX.
+
+---
+
+## ▶️ How to Run
+
+```bash
+git clone https://github.com/your-username/its-simulation.git
+cd its-simulation
+python main.py
 ```
-Load & Interference Effects
-```text
-Condition	Latency	Packet Loss	Throughput
-Medium Load	×1.5	×1.5	×0.7
-High Load	×2.0	×2.0	×0.5
-Low Interference	×1.2	×1.2	×0.8
-High Interference	×1.5	×1.5	×0.6
+
+---
+
+## 📊 Output Example
+
+The simulation produces:
+
+* Comparative charts of all communication systems
+* Scenario-based performance tables
+* Statistical summaries
+
+---
+
+## 🧪 Key Insights Expected
+
+* ⚡ 5G provides lowest latency
+* 🚗 V2X improves stability in mobility scenarios
+* 📡 High network load significantly degrades 4G performance
+* 🌐 Interference strongly affects packet loss rates
+
+---
+
+## 🔬 Research Applications
+
+This project is useful for:
+
+* Smart City Systems 🏙️
+* Autonomous Vehicles 🚘
+* 6G/5G Network Research 📶
+* Vehicular Network Optimization 📊
+
+---
+
+## 🚀 Future Improvements
+
+```mermaid
+mindmap
+  root((Future Work))
+    AI Optimization
+      Reinforcement Learning
+      Adaptive Routing
+    Network Expansion
+      6G Simulation
+      Edge Computing
+    Real Deployment
+      IoT Integration
+      Cloud Simulation
+    Visualization
+      3D Traffic Simulation
+      Real-time Dashboard
 ```
-🚀 Running the Simulation
 
-Install Dependencies
-```text
-pip install -r requirements.txt
-For Conda Users (Recommended for OSMnx)
-conda create -n its-simulator python=3.9
-conda activate its-simulator
-conda install -c conda-forge osmnx networkx numpy pandas matplotlib
-Run the Simulation
-python sim.py
-```
-Sample Output
-```text
-Performance Metrics Summary:
-   communication_type network_load interference     latency  packet_loss  navigation_accuracy   throughput
-0                  4G          Low         None   45.234567     0.123456             12.345678   35.678901
-1                  4G          Low          Low   54.123456     0.148148             15.432109   28.543210
-2                  4G          Low         High   67.890123     0.185185             18.901234   21.408642
-3                  4G       Medium         None   67.851852     0.185185             18.518519   24.975231
-...
-```
-### 📊 Results Visualization
-The script automatically generates a figure with four subplots:
+---
 
-1. Average Latency (ms)
-Blue bar chart showing communication delays
+## ⚠️ Disclaimer
 
-2. Average Packet Loss (%)
-Red bar chart showing data loss rates
+This project is a **simulation-based research model** and does not represent real-world safety-critical systems.
 
-3. Navigation Accuracy (meters)
-Green bar chart showing positioning errors
+---
 
-4. Throughput (Mbps)
-Purple bar chart showing data transfer rates
+## 👨‍💻 Author
 
-## 🗺️ Changing the Map Location
-Edit the simulate_its_environment() function:
+Developed as a research simulation for **Intelligent Transportation Systems (ITS)** and next-generation vehicular communication networks.
 
-python
-# Current location
-map_graph = ox.graph_from_place("San Francisco, California, USA", network_type="drive")
+---
 
-# Other options:
-map_graph = ox.graph_from_place("New York City, New York, USA", network_type="drive")
-map_graph = ox.graph_from_place("London, UK", network_type="drive")
-map_graph = ox.graph_from_place("Tokyo, Japan", network_type="drive")
-map_graph = ox.graph_from_place("Berlin, Germany", network_type="drive")
-🔧 Customization Options
-Add New Communication Technology
-python
-COMMUNICATION_TYPES = ["4G", "5G", "V2X", "6G"]
+## ⭐ Support
 
-# In CommunicationSystem._get_latency():
-base_latency = {
-    "4G": random.uniform(30, 100),
-    "5G": random.uniform(1, 10),
-    "V2X": random.uniform(5, 20),
-    "6G": random.uniform(0.1, 1)   # Add this line
-}[self.system_type]
-Modify Vehicle Count
-python
-NUM_VEHICLES = 100  # Increase for denser traffic
-Change Simulation Duration
-python
-SIMULATION_TIME = 300  # Run for 5 minutes
-Export Results to CSV
-Add this function:
+If you like this project:
 
-python
-def export_results(df):
-    timestamp = time.strftime("%Y%m%d-%H%M%S")
-    filename = f"its_results_{timestamp}.csv"
-    df.to_csv(filename, index=False)
-    print(f"Results saved to {filename}")
+* ⭐ Star the repository
+* 🍴 Fork it
+* 🧠 Improve simulation accuracy
 
-## 📚 Use Cases
-1. Urban Traffic Management
-Evaluate communication reliability for traffic light coordination and congestion management systems.
-
-2. Autonomous Vehicle Testing
-Assess navigation accuracy and communication latency for self-driving cars under different network conditions.
-
-3. Emergency Vehicle Prioritization
-Simulate priority communication channels for ambulances, fire trucks, and police vehicles.
-
-4. Infrastructure Planning
-Determine optimal placement of 5G towers and V2X roadside units based on coverage analysis.
-
-5. Disaster Recovery Testing
-Evaluate communication system resilience during high-interference scenarios (e.g., natural disasters).
-
-## 🛠️ Technologies Used
-Python - Core programming language
-
-OSMnx - Real-world map data retrieval
-
-NetworkX - Graph operations for routes
-
-NumPy - Numerical computations
-
-Pandas - Data analysis and management
-
-Matplotlib - Visualization and plotting
-
-GeoPandas - Geographic data handling
-
-## 📋 Requirements
-txt
-osmnx>=1.3.0
-networkx>=2.6.0
-numpy>=1.19.0
-pandas>=1.2.0
-matplotlib>=3.3.0
-geopandas>=0.10.0
-shapely>=1.7.0
-folium>=0.12.0
-
-## 🎓 Learning Objectives
-This project demonstrates:
-
-Network simulation modeling
-
-Real-world map data integration
-
-Performance metric collection and analysis
-
-Object-oriented programming in Python
-
-Data visualization techniques
-
-Communication protocol evaluation
-
-Intelligent Transportation Systems concepts
-
-## 🔮 Future Improvements
-Potential enhancements include:
-
-Real-time visualization with Folium maps
-
-Multiple city comparison mode
-
-Vehicle-to-vehicle (V2V) communication
-
-Traffic congestion modeling
-
-Weather condition effects
-
-Edge computing simulation
-
-Machine learning for predictive analysis
-
-Database integration for result storage
-
-Web-based dashboard for real-time monitoring
-
-Docker containerization
-
-CI/CD pipeline for automated testing
-
-## ⚠️ Notes
-First run: Will download map data (may take 1-2 minutes)
-
-Internet connection: Required for map downloads
-
-Memory usage: Large cities may require more RAM
-
-Simulation time: Scales with number of vehicles and city size
-
-## 📜 License
-This project is licensed under the MIT License.
-
-
-## 🙏 Acknowledgments
-OpenStreetMap - Free map data
-
-OSMnx - Python map processing
-
-5GAA - 5G Automotive Association standards
-
-IEEE - V2X communication standard
